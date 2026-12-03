@@ -20,5 +20,16 @@ services:
       - 4201:4201
       - 4202:4202
       - 4203:4203
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    volumes:
+      - ./game:/home/node/aresmush/game
+      - ./ares-webportal:/home/node/ares-webportal
+      - node_modules:/home/node/ares-webportal/node_modules
+    ports:
+      - 4200:4200
 volumes:
+  node_modules:
   redis:
