@@ -11,11 +11,14 @@ services:
     build:
       context: .
       dockerfile: game/Dockerfile
+      args:
+        UID: ${COMPOSE_USER_ID:-1000}
+        GID: ${COMPOSE_GROUP_ID:-1000}
     depends_on:
       - redis
     volumes:
-      - ./aresmush:/home/ares/aresmush
-      - ./game:/home/ares/aresmush/game
+      - ./aresmush:/ares/aresmush
+      - ./game:/ares/aresmush/game
     ports:
       - 4201:4201
       - 4202:4202
@@ -24,10 +27,13 @@ services:
     build:
       context: .
       dockerfile: web/Dockerfile
+      args:
+        UID: ${COMPOSE_USER_ID:-1000}
+        GID: ${COMPOSE_GROUP_ID:-1000}
     volumes:
-      - ./game:/home/node/aresmush/game
-      - ./ares-webportal:/home/node/ares-webportal
-      - node_modules:/home/node/ares-webportal/node_modules
+      - ./game:/ares/aresmush/game
+      - ./ares-webportal:/ares/ares-webportal
+      - node_modules:/ares/ares-webportal/node_modules
     ports:
       - 4200:4200
 volumes:

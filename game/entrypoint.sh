@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-cd ~/aresmush
+cd /ares/aresmush
 
 if [ ! -d ./game/config ]; then
     cp -rv ./install/game.distr/* ./game/
@@ -21,4 +21,5 @@ if [ ! -f ./game/.initialized ]; then
         touch ./game/.initialized
 fi
 
-exec bundle exec rake startares[disableproxy] "$@"
+chown -R ares:ares /ares
+gosu ares:ares /usr/bin/env bash -c bin/devstart "$@"
