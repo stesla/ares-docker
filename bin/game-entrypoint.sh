@@ -22,4 +22,4 @@ if [ ! -f ./game/.initialized ]; then
 fi
 
 chown -R ares:ares /ares
-gosu ares:ares /usr/bin/env bash -c bin/devstart "$@"
+gosu ares:ares /usr/bin/env bash -c "$@"
