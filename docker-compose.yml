@@ -87,6 +87,8 @@ services:
 
         COPY bin/web-entrypoint.sh /
         ENTRYPOINT ["/web-entrypoint.sh"]
+    depends_on:
+      - game
     volumes:
       - ./game:/ares/aresmush/game
       - ./ares-webportal:/ares/ares-webportal
